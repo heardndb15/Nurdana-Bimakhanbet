@@ -47,6 +47,7 @@ export interface MilestoneItem {
   detail: string;
   focusArea: string;
   image?: string;
+  relatedProjects?: string[];
 }
 
 export interface BeyondItem {
@@ -281,31 +282,32 @@ export const PROJECTS: ProjectItem[] = [
 
 export const JOURNEY_CONTENT = {
   eyebrow: "MY JOURNEY",
-  headline: "Every idea has a beginning.",
-  subtitle: "Three defining chapters shaping the direction ahead.",
+  headline: "Every star has a story.",
+  subtitle: "A journey of ideas, experiments, challenges and things yet to come.",
 };
 
 export const MILESTONES: MilestoneItem[] = [
   {
     id: "2023",
     year: "2023",
-    title: "THE BEGINNING OF AN IDEA",
+    title: "THE BEGINNING",
     description: "The first concept behind Hearless.",
     detail:
-      "A quiet question sparked a lasting focus: how can technology make everyday communication genuinely easier and more open for deaf and hard-of-hearing people?",
-    focusArea: "CONCEPT · ACCESSIBILITY",
+      "The first concept behind Hearless took shape — a personal starting point rooted in the belief that technology can make communication more open and human.",
+    focusArea: "ORIGIN · ACCESSIBILITY",
     image: "/images/project-hearless.jpg",
+    relatedProjects: ["Hearless"],
   },
   {
     id: "2025",
     year: "2025",
     title: "EXPLORING INNOVATION",
-    description:
-      "Developing programming, technology and entrepreneurial skills.",
+    description: "Developing programming, technology and entrepreneurial skills.",
     detail:
-      "Deepening hands-on craft across coding, robotics engineering, and turning early concepts into structured, testable projects with real-world purpose.",
-    focusArea: "ENGINEERING · ENTREPRENEURSHIP",
+      "A chapter of exploration — developing programming, technology and entrepreneurial skills, and learning to turn curiosity into real, working ideas.",
+    focusArea: "GROWTH · CRAFT",
     image: "/images/beyond-desk.jpg",
+    relatedProjects: ["FTC Robotics"],
   },
   {
     id: "2026",
@@ -314,9 +316,31 @@ export const MILESTONES: MilestoneItem[] = [
     description:
       "Growing FIRST INCLUSION, FIRST INSPIRES and developing Hearless.",
     detail:
-      "Bringing ideas into the open — expanding inclusive robotics initiatives, connecting FTC teams, and moving Hearless closer to meaningful everyday impact.",
-    focusArea: "COMMUNITY · LEADERSHIP",
+      "Ideas became shared spaces — growing FIRST INCLUSION and FIRST INSPIRES while continuing to develop Hearless, with community at the center of the work.",
+    focusArea: "COMMUNITY · IMPACT",
     image: "/images/project-inspires.jpg",
+    relatedProjects: ["Hearless", "FIRST INCLUSION", "FIRST INSPIRES"],
+  },
+  {
+    id: "nfak-incubator",
+    year: "2026",
+    title: "NFAK INCUBATOR ALUMNI",
+    description:
+      "Becoming part of the NFAK Incubator alumni community and developing startup-building skills.",
+    detail:
+      "An important milestone in my entrepreneurial journey. Becoming part of the NFAK Incubator alumni community and developing my understanding of startup building, innovation and turning ideas into real projects.",
+    focusArea: "ENTREPRENEURSHIP / STARTUP DEVELOPMENT",
+    relatedProjects: ["Hearless"],
+  },
+  {
+    id: "next",
+    year: "NEXT",
+    title: "WHAT COMES AFTER",
+    description: "An open-ended future milestone.",
+    detail:
+      "The map is still being drawn. New ideas, new challenges, and new constellations waiting to take shape.",
+    focusArea: "THE FUTURE",
+    relatedProjects: [],
   },
 ];
 
