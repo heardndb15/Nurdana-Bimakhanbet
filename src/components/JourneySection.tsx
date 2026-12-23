@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
+  useInView,
+  useMotionValue,
   useReducedMotion,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -309,35 +311,48 @@ export function JourneySection() {
     [],
   );
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 0.75", "end 0.45"],
-  });
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  const isMapInView = useInView(mapRef, { once: true, margin: "-15% 0px -20% 0px" });
+  const journeyProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
 
-  // Stage mapping
-  const originDraw = useSegmentProgress(scrollYProgress, 0.0, 0.16);
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      journeyProgress.set(1);
+      return;
+    }
+    if (!isMapInView) return;
+    const controls = animate(journeyProgress, 1, {
+      duration: 2.8,
+      ease: [0.16, 1, 0.3, 1],
+    });
+    return () => controls.stop();
+  }, [isMapInView, journeyProgress, prefersReducedMotion]);
+
+  // Stage mapping (in-view reveal so it always plays reliably)
+  const originDraw = useSegmentProgress(journeyProgress, 0.0, 0.16);
   const starProgresses = [
-    useSegmentProgress(scrollYProgress, 0.08, 0.22),
-    useSegmentProgress(scrollYProgress, 0.22, 0.36),
-    useSegmentProgress(scrollYProgress, 0.36, 0.5),
-    useSegmentProgress(scrollYProgress, 0.5, 0.66),
-    useSegmentProgress(scrollYProgress, 0.74, 0.9),
+    useSegmentProgress(journeyProgress, 0.08, 0.22),
+    useSegmentProgress(journeyProgress, 0.22, 0.36),
+    useSegmentProgress(journeyProgress, 0.36, 0.5),
+    useSegmentProgress(journeyProgress, 0.5, 0.66),
+    useSegmentProgress(journeyProgress, 0.74, 0.9),
   ];
   const lineProgresses = [
-    useSegmentProgress(scrollYProgress, 0.16, 0.32),
-    useSegmentProgress(scrollYProgress, 0.32, 0.48),
-    useSegmentProgress(scrollYProgress, 0.48, 0.64),
-    useSegmentProgress(scrollYProgress, 0.66, 0.84),
+    useSegmentProgress(journeyProgress, 0.16, 0.32),
+    useSegmentProgress(journeyProgress, 0.32, 0.48),
+    useSegmentProgress(journeyProgress, 0.48, 0.64),
+    useSegmentProgress(journeyProgress, 0.66, 0.84),
   ];
   const lineDashOffsets = [
     useTransform(lineProgresses[0], (v) => 1 - v),
     useTransform(lineProgresses[1], (v) => 1 - v),
     useTransform(lineProgresses[2], (v) => 1 - v),
+    useTransform(lineProgresses[3], (v) => 1 - v),
   ];
   const originDashOffset = useTransform(originDraw, (v) => 1 - v);
-  const constellationGlow = useSegmentProgress(scrollYProgress, 0.55, 0.85);
+  const constellationGlow = useSegmentProgress(journeyProgress, 0.55, 0.85);
   const nebulaBOpacity = useTransform(constellationGlow, [0, 1], [0.1, 0.75]);
-  const finalMessageProgress = useSegmentProgress(scrollYProgress, 0.78, 0.95);
+  const finalMessageProgress = useSegmentProgress(journeyProgress, 0.78, 0.95);
 
   const selected = nodes[selectedIndex] ?? nodes[0];
 
@@ -429,7 +444,7 @@ export function JourneySection() {
         </Reveal>
         {/* Constellation map */}
         <Reveal delay={0.12} className="mt-16 md:mt-20">
-          <div className="relative mx-auto w-full">
+          <div ref={mapRef} className="relative mx-auto w-full">
             <div
               className="relative w-full overflow-visible"
               style={{ aspectRatio: "1200 / 560" }}

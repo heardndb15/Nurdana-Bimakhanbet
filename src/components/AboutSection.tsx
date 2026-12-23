@@ -38,11 +38,11 @@ export function AboutSection() {
               />
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-navy shadow-[0_32px_80px_-24px_rgba(0,4,14,0.8)]">
                 <Image
-                  src={ABOUT_CONTENT.portrait.src}
-                  alt={ABOUT_CONTENT.portrait.alt}
+                  src="/images/journey/journey-photo-2.jpg"
+                  alt="Portrait photograph of Nurdana"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover saturate-[0.78] contrast-[1.05]"
+                  className="object-cover object-[center_18%] saturate-[0.82] contrast-[1.04]"
                 />
                 <div
                   aria-hidden="true"

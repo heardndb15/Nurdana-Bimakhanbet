@@ -104,12 +104,12 @@ export function HeroSection() {
           >
             <div className="relative aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-navy shadow-[0_32px_90px_-20px_rgba(0,6,24,0.82)] lg:ml-auto lg:aspect-[5/4] lg:max-w-none">
               <Image
-                src="/images/beyond-desk.jpg"
-                alt="Grid sketchbook, calipers, and microcontroller on a dark studio desk"
+                src="/images/journey/journey-photo-1.jpg"
+                alt="Portrait photograph of Nurdana"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover brightness-[0.92] contrast-[1.06] saturate-[0.86]"
+                className="object-cover object-[center_20%] brightness-[0.94] contrast-[1.03] saturate-[0.88]"
               />
               <div
                 aria-hidden="true"
