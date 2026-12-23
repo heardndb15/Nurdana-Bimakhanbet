@@ -47,6 +47,8 @@ export interface MilestoneItem {
   detail: string;
   focusArea: string;
   image?: string;
+  images?: string[];
+  imageAlt?: string;
   relatedProjects?: string[];
 }
 
@@ -296,6 +298,8 @@ export const MILESTONES: MilestoneItem[] = [
       "The first concept behind Hearless took shape — a personal starting point rooted in the belief that technology can make communication more open and human.",
     focusArea: "ORIGIN · ACCESSIBILITY",
     image: "/images/project-hearless.jpg",
+    images: ["/images/project-hearless.jpg"],
+    imageAlt: "Hearless concept visual representing the beginning of the idea",
     relatedProjects: ["Hearless"],
   },
   {
@@ -306,7 +310,9 @@ export const MILESTONES: MilestoneItem[] = [
     detail:
       "A chapter of exploration — developing programming, technology and entrepreneurial skills, and learning to turn curiosity into real, working ideas.",
     focusArea: "GROWTH · CRAFT",
-    image: "/images/beyond-desk.jpg",
+    image: "/images/journey/journey-photo-5.jpg",
+    images: ["/images/journey/journey-photo-5.jpg", "/images/beyond-desk.jpg"],
+    imageAlt: "A personal moment from Nurdana's journey of exploration and growth",
     relatedProjects: ["FTC Robotics"],
   },
   {
@@ -318,18 +324,27 @@ export const MILESTONES: MilestoneItem[] = [
     detail:
       "Ideas became shared spaces — growing FIRST INCLUSION and FIRST INSPIRES while continuing to develop Hearless, with community at the center of the work.",
     focusArea: "COMMUNITY · IMPACT",
-    image: "/images/project-inspires.jpg",
+    image: "/images/journey/journey-photo-2.jpg",
+    images: [
+      "/images/journey/journey-photo-2.jpg",
+      "/images/journey/journey-photo-3.jpg",
+      "/images/project-inspires.jpg",
+    ],
+    imageAlt: "A personal photograph from Nurdana's community and project journey",
     relatedProjects: ["Hearless", "FIRST INCLUSION", "FIRST INSPIRES"],
   },
   {
-    id: "nfak-incubator",
+    id: "nfac-incubator",
     year: "2026",
-    title: "NFAK INCUBATOR ALUMNI",
+    title: "NFAC INCUBATOR ALUMNI",
     description:
-      "Becoming part of the NFAK Incubator alumni community and developing startup-building skills.",
+      "Becoming part of the NFAC Incubator alumni community and developing startup-building skills.",
     detail:
-      "An important milestone in my entrepreneurial journey. Becoming part of the NFAK Incubator alumni community and developing my understanding of startup building, innovation and turning ideas into real projects.",
+      "An important milestone in my entrepreneurial journey. Becoming part of the NFAC Incubator alumni community and developing my understanding of startup building, innovation and turning ideas into real projects.",
     focusArea: "ENTREPRENEURSHIP / STARTUP DEVELOPMENT",
+    image: "/images/journey/journey-nfac.jpg",
+    images: ["/images/journey/journey-nfac.jpg"],
+    imageAlt: "Nurdana at the NFAC Incubator",
     relatedProjects: ["Hearless"],
   },
   {
@@ -368,22 +383,22 @@ export const BEYOND_CONTENT = {
     {
       id: "personal-photos",
       label: "PERSONAL PHOTOGRAPHS",
-      caption: "A curated frame ready for candid moments from the journey.",
-      placeholderNote: "FIG. 03 — PERSONAL ARCHIVE",
+      caption: "A personal moment from the journey, kept natural and unforced.",
+      image: "/images/journey/journey-photo-3.jpg",
       slot: "square-mid",
     },
     {
       id: "travel-inspiration",
       label: "TRAVEL & INSPIRATION",
-      caption: "New cities, quiet horizons, and perspectives that shape new ideas.",
-      placeholderNote: "FIG. 05 — FIELD NOTES",
+      caption: "Places and moments that leave room for new ideas.",
+      image: "/images/journey/journey-photo-5.jpg",
       slot: "wide-bottom",
     },
     {
       id: "creative-interests",
       label: "CREATIVE INTERESTS",
-      caption: "Visual storytelling, minimal design, and thoughtful aesthetics.",
-      placeholderNote: "FIG. 04 — VISUAL STUDY",
+      caption: "A quiet personal frame from my own visual archive.",
+      image: "/images/journey/journey-photo-2.jpg",
       slot: "accent-vertical",
     },
   ] as BeyondItem[],

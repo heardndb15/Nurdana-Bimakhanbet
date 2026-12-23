@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -23,6 +23,8 @@ type StarNode = {
   detail: string;
   focusArea: string;
   image?: string;
+  images?: string[];
+  imageAlt?: string;
   relatedProjects?: string[];
   point: Point;
   isFuture?: boolean;
@@ -190,7 +192,7 @@ function StarNodeGroup({
   isSelected: boolean;
   reduced: boolean;
   onHover: (i: number | null) => void;
-  onSelect: (i: number) => void;
+  onSelect: (i: number, trigger?: HTMLElement | null) => void;
 }) {
   const labelOpacity = useTransform(progress, [0, 0.7, 1], [0, 0, 0.85]);
   const scale = useTransform(progress, [0, 1], [0.6, 1]);
@@ -213,11 +215,11 @@ function StarNodeGroup({
         onMouseLeave={() => onHover(null)}
         onFocus={() => onHover(index)}
         onBlur={() => onHover(null)}
-        onClick={() => onSelect(index)}
+        onClick={(e) => onSelect(index, e.currentTarget as unknown as HTMLElement)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            onSelect(index);
+            onSelect(index, e.currentTarget as unknown as HTMLElement);
           }
         }}
         role="button"
@@ -291,6 +293,10 @@ export function JourneySection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const nodes: StarNode[] = useMemo(
     () =>
@@ -298,7 +304,7 @@ export function JourneySection() {
         ...m,
         point: STAR_POINTS[i] ?? STAR_POINTS[STAR_POINTS.length - 1],
         isFuture: m.id === "next",
-        featured: m.id === "nfak-incubator",
+        featured: m.id === "nfac-incubator",
       })),
     [],
   );
@@ -335,9 +341,44 @@ export function JourneySection() {
 
   const selected = nodes[selectedIndex] ?? nodes[0];
 
-  const handleSelect = (index: number) => {
+  const selectedImages = useMemo(() => {
+    const imgs = selected.images?.length ? selected.images : selected.image ? [selected.image] : [];
+    return imgs;
+  }, [selected]);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [selectedIndex]);
+
+  useEffect(() => {
+    if (!isPanelOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsPanelOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const id = window.setTimeout(() => closeButtonRef.current?.focus(), 50);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(id);
+    };
+  }, [isPanelOpen]);
+
+  useEffect(() => {
+    if (!isPanelOpen && lastTriggerRef.current) {
+      lastTriggerRef.current.focus();
+    }
+  }, [isPanelOpen]);
+
+  const handleSelect = (index: number, trigger?: HTMLElement | null) => {
     setSelectedIndex(index);
+    setIsPanelOpen(true);
+    if (trigger) lastTriggerRef.current = trigger;
   };
+
+  const closePanel = () => setIsPanelOpen(false);
 
   return (
     <section
@@ -555,7 +596,7 @@ export function JourneySection() {
                   <button
                     key={`mobile-${node.id}`}
                     type="button"
-                    onClick={() => handleSelect(index)}
+                    onClick={(e) => handleSelect(index, e.currentTarget)}
                     className={`flex items-start gap-3 border px-4 py-3 text-left transition-colors duration-300 ${
                       isSelected
                         ? "border-icy/40 bg-white/[0.05]"
@@ -578,162 +619,18 @@ export function JourneySection() {
             </div>
           </div>
         </Reveal>
-        {/* Editorial detail panel */}
-        <div className="relative mt-14 md:mt-16">
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -top-10 bottom-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 60% 70% at 35% 35%, rgba(36, 114, 240, 0.2), transparent 72%)",
-              opacity: prefersReducedMotion ? 0.7 : undefined,
-            }}
-          />
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selected.id}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
-              className="editorial-glass relative grid grid-cols-1 items-start gap-10 overflow-hidden p-7 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-12"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent 8%, rgba(145, 223, 255, 0.45) 50%, transparent 92%)",
-                }}
-              />
-              <div className={selected.image ? "lg:col-span-6" : "lg:col-span-8"}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                  {selected.isFuture
-                    ? "The horizon ahead"
-                    : `${selected.focusArea}`}
-                </p>
-                <h3 className="mt-4 font-sans text-3xl font-light leading-[1.1] tracking-[-0.03em] text-ice sm:text-4xl">
-                  <span className="font-editorial text-[1.15em] italic text-icy">
-                    {selected.year}
-                  </span>{" "}
-                  <span className="text-ice/35">—</span>{" "}
-                  <span className="font-light">
-                    {selected.title.charAt(0) + selected.title.slice(1).toLowerCase()}
-                  </span>
-                </h3>
-                <p className="mt-6 max-w-[52ch] text-[16px] font-light leading-[1.85] text-muted">
-                  {selected.detail}
-                </p>
-
-                {selected.relatedProjects && selected.relatedProjects.length > 0 && (
-                  <div className="mt-8">
-                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted/80">
-                      Related projects
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {selected.relatedProjects.map((project) => (
-                        <span
-                          key={project}
-                          className="border border-white/12 bg-white/[0.03] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ice/75"
-                        >
-                          {project}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {selected.isFuture && (
-                  <p className="mt-8 font-editorial text-lg italic text-icy/80">
-                    The story continues beyond the map.
-                  </p>
-                )}
-              </div>
-
-              {selected.image ? (
-                <figure className="lg:col-span-5 lg:col-start-8">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
-                    <Image
-                      src={selected.image}
-                      alt={selected.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover brightness-[0.86] saturate-[0.78]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          "linear-gradient(180deg, rgba(4,10,24,0.08) 0%, rgba(4,10,24,0.2) 60%, rgba(4,10,24,0.45) 100%)",
-                      }}
-                    />
-                  </div>
-                  <figcaption className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted/70">
-                    {selected.year} — {selected.focusArea}
-                  </figcaption>
-                </figure>
-              ) : (
-                <div className="relative lg:col-span-4 lg:col-start-9">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/10 bg-gradient-to-b from-[#0A2048]/50 via-[#071530]/60 to-[#030A18]/80">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0"
-                      style={{
-                        background:
-                          selected.id === "nfak-incubator"
-                            ? "radial-gradient(circle at 50% 40%, rgba(145, 223, 255, 0.24), transparent 30%), radial-gradient(ellipse 70% 50% at 50% 65%, rgba(36, 114, 240, 0.18), transparent 70%)"
-                            : "radial-gradient(circle at 50% 38%, rgba(164, 217, 247, 0.28), transparent 28%), radial-gradient(circle at 50% 38%, rgba(164, 217, 247, 0.08), transparent 52%)",
-                      }}
-                    />
-                    {/* decorative distant stars */}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 300 380"
-                      className="absolute inset-0 h-full w-full"
-                    >
-                      {[
-                        [60, 70, 1.1],
-                        [240, 90, 0.9],
-                        [210, 280, 1.2],
-                        [70, 310, 0.8],
-                        [150, 60, 0.7],
-                        [255, 210, 0.7],
-                      ].map(([cx, cy, r], i) => (
-                        <circle
-                          key={i}
-                          cx={cx}
-                          cy={cy}
-                          r={r}
-                          fill="rgba(235,245,255,0.7)"
-                          opacity={0.5}
-                        />
-                      ))}
-                      <g transform="translate(150 170)">
-                        <circle r="22" fill="rgba(164,217,247,0.12)" />
-                        <circle r="10" fill="rgba(164,217,247,0.08)" />
-                        <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(220,242,255,0.8)" strokeWidth="0.8" />
-                        <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(220,242,255,0.8)" strokeWidth="0.8" />
-                        <circle r="3.5" fill="#F4FAFF" style={{ filter: "drop-shadow(0 0 8px rgba(164,217,247,0.9))" }} />
-                      </g>
-                    </svg>
-                    <div className="absolute inset-x-0 bottom-0 p-5">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-icy/70">
-                        {selected.id === "nfak-incubator"
-                          ? "Optional photo placeholder"
-                          : "An open chapter"}
-                      </p>
-                      <p className="mt-2 text-[12px] font-light leading-[1.6] text-ice/60">
-                        {selected.id === "nfak-incubator"
-                          ? "Incubator experience or Demo Day moment."
-                          : "A future milestone waiting to be named."}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+        {/* Selection hint */}
+        <div className="mt-14 flex items-center justify-between gap-6 border-t border-white/[0.08] pt-6 md:mt-16">
+          <p className="max-w-[46ch] text-sm font-light leading-[1.7] text-muted">
+            Select a star on the constellation to open the full story behind each milestone.
+          </p>
+          <button
+            type="button"
+            onClick={(e) => handleSelect(selectedIndex, e.currentTarget)}
+            className="hidden shrink-0 border border-white/12 bg-white/[0.02] px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ice/75 transition-colors duration-300 hover:border-icy/35 hover:text-icy sm:inline-flex"
+          >
+            Open selected chapter
+          </button>
         </div>
 
         {/* Final constellation moment */}
@@ -756,7 +653,270 @@ export function JourneySection() {
             The constellation is still growing
           </p>
         </motion.div>
+        </div>
       </div>
+
+      {/* Milestone detail panel (fixed overlay to avoid clipping) */}
+      <AnimatePresence>
+        {isPanelOpen && (
+          <motion.div
+            className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6 md:p-8"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.19, 1, 0.22, 1] }}
+            aria-hidden={!isPanelOpen}
+          >
+            <button
+              type="button"
+              aria-label="Close milestone panel"
+              className="absolute inset-0 bg-[#020812]/68 backdrop-blur-[10px]"
+              onClick={closePanel}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selected.year} ${selected.title}`}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: 28, scale: 0.985 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 20, scale: 0.985 }
+              }
+              transition={{ duration: 0.34, ease: [0.19, 1, 0.22, 1] }}
+              className="relative z-10 flex max-h-[92dvh] w-full max-w-[1180px] flex-col overflow-hidden border border-white/12 bg-[#07142A]/78 shadow-[0_24px_90px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:max-h-[88dvh]"
+              style={{
+                boxShadow:
+                  "0 24px 90px rgba(0,0,0,0.55), inset 0 1px 0 rgba(220,242,255,0.16), 0 0 0 1px rgba(145,223,255,0.06)",
+              }}
+            >
+              {/* top reflection line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 5%, rgba(145, 223, 255, 0.55) 35%, rgba(220,242,255,0.75) 50%, rgba(145, 223, 255, 0.45) 65%, transparent 95%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-20 top-0 h-40 w-56 rotate-[-18deg] rounded-full bg-icy/10 blur-3xl"
+              />
+
+              {/* Header */}
+              <div className="flex items-start justify-between gap-6 border-b border-white/[0.08] px-5 py-4 sm:px-7 sm:py-5">
+                <div className="min-w-0">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-icy/80">
+                    Journey milestone
+                  </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                    {selected.focusArea}
+                  </p>
+                </div>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closePanel}
+                  className="inline-flex shrink-0 items-center gap-2 border border-white/12 bg-white/[0.03] px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ice/80 transition-colors duration-300 hover:border-icy/35 hover:text-icy focus:outline-none focus-visible:ring-1 focus-visible:ring-icy/60"
+                >
+                  <span aria-hidden="true" className="text-sm leading-none">×</span>
+                  Close
+                </button>
+              </div>
+
+              {/* Scrollable content */}
+              <div className="overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 sm:py-7 md:px-8 md:py-8">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="min-w-0 lg:col-span-5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                      {selected.year}
+                    </p>
+                    <h3 className="mt-4 font-sans text-[clamp(1.9rem,4vw,3.3rem)] font-light leading-[1.06] tracking-[-0.035em] text-ice">
+                      <span className="font-editorial text-[1.12em] italic text-icy">
+                        {selected.year}
+                      </span>{" "}
+                      <span className="text-ice/30">/</span>{" "}
+                      <span className="block mt-2 text-[0.72em] tracking-[-0.01em] text-ice/92 sm:inline sm:mt-0">
+                        {selected.title.charAt(0) + selected.title.slice(1).toLowerCase()}
+                      </span>
+                    </h3>
+
+                    <p className="mt-6 max-w-[52ch] text-[15px] font-light leading-[1.85] text-muted sm:text-[16px]">
+                      {selected.detail}
+                    </p>
+
+                    <div className="mt-8 border-t border-white/[0.08] pt-5">
+                      <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted/75">
+                        Category
+                      </p>
+                      <p className="mt-2 text-sm font-light tracking-[0.04em] text-ice/85">
+                        {selected.focusArea}
+                      </p>
+                    </div>
+
+                    {selected.relatedProjects && selected.relatedProjects.length > 0 && (
+                      <div className="mt-6">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted/75">
+                          Related projects
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {selected.relatedProjects.map((project) => (
+                            <span
+                              key={project}
+                              className="border border-white/12 bg-white/[0.03] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ice/75"
+                            >
+                              {project}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {selected.isFuture && (
+                      <p className="mt-8 font-editorial text-lg italic text-icy/80">
+                        The story continues beyond the map.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 lg:col-span-7">
+                    {selectedImages.length > 0 ? (
+                      <div className="space-y-3">
+                        <div className="relative overflow-hidden border border-white/10 bg-[#050D1C]">
+                          <div className="relative aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/4.8]">
+                            <Image
+                              src={selectedImages[activeImageIndex] ?? selectedImages[0]}
+                              alt={selected.imageAlt ?? selected.title}
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 58vw"
+                              className="object-contain object-center brightness-[0.96] saturate-[0.9]"
+                              priority={false}
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0"
+                              style={{
+                                background:
+                                  "linear-gradient(180deg, rgba(6,18,40,0.06) 0%, rgba(6,18,40,0.10) 35%, rgba(3,10,22,0.42) 100%), radial-gradient(ellipse 60% 45% at 70% 20%, rgba(145,223,255,0.10), transparent 70%)",
+                              }}
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                              style={{
+                                background:
+                                  "linear-gradient(180deg, transparent, rgba(3,10,22,0.55))",
+                              }}
+                            />
+                          </div>
+                          <div className="flex items-end justify-between gap-4 border-t border-white/[0.08] bg-[#061225]/70 px-4 py-3 backdrop-blur-sm">
+                            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/75">
+                              {selected.year} — {selected.focusArea}
+                            </p>
+                            {selectedImages.length > 1 && (
+                              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-icy/70">
+                                {activeImageIndex + 1} / {selectedImages.length}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {selectedImages.length > 1 && (
+                          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+                            {selectedImages.map((img, idx) => (
+                              <button
+                                key={`${selected.id}-img-${idx}`}
+                                type="button"
+                                onClick={() => setActiveImageIndex(idx)}
+                                className={`relative aspect-[4/5] overflow-hidden border transition-all duration-300 ${
+                                  idx === activeImageIndex
+                                    ? "border-icy/55 shadow-[0_0_0_1px_rgba(145,223,255,0.2)]"
+                                    : "border-white/10 opacity-70 hover:opacity-100 hover:border-white/25"
+                                }`}
+                                aria-label={`Show image ${idx + 1} for ${selected.title}`}
+                                aria-pressed={idx === activeImageIndex}
+                              >
+                                <Image
+                                  src={img}
+                                  alt=""
+                                  fill
+                                  sizes="120px"
+                                  className="object-cover object-center brightness-[0.86] saturate-[0.8]"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="relative min-h-[320px] overflow-hidden border border-white/10 bg-gradient-to-b from-[#0A2048]/50 via-[#071530]/60 to-[#030A18]/80 sm:min-h-[420px]">
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0"
+                          style={{
+                            background:
+                              selected.id === "nfac-incubator"
+                                ? "radial-gradient(circle at 50% 40%, rgba(145, 223, 255, 0.24), transparent 30%), radial-gradient(ellipse 70% 50% at 50% 65%, rgba(36, 114, 240, 0.18), transparent 70%)"
+                                : "radial-gradient(circle at 50% 38%, rgba(164, 217, 247, 0.28), transparent 28%), radial-gradient(circle at 50% 38%, rgba(164, 217, 247, 0.08), transparent 52%)",
+                          }}
+                        />
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 300 380"
+                          className="absolute inset-0 h-full w-full"
+                        >
+                          {[
+                            [60, 70, 1.1],
+                            [240, 90, 0.9],
+                            [210, 280, 1.2],
+                            [70, 310, 0.8],
+                            [150, 60, 0.7],
+                            [255, 210, 0.7],
+                          ].map(([cx, cy, r], i) => (
+                            <circle
+                              key={i}
+                              cx={cx}
+                              cy={cy}
+                              r={r}
+                              fill="rgba(235,245,255,0.7)"
+                              opacity={0.5}
+                            />
+                          ))}
+                          <g transform="translate(150 170)">
+                            <circle r="22" fill="rgba(164,217,247,0.12)" />
+                            <circle r="10" fill="rgba(164,217,247,0.08)" />
+                            <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(220,242,255,0.8)" strokeWidth="0.8" />
+                            <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(220,242,255,0.8)" strokeWidth="0.8" />
+                            <circle r="3.5" fill="#F4FAFF" style={{ filter: "drop-shadow(0 0 8px rgba(164,217,247,0.9))" }} />
+                          </g>
+                        </svg>
+                        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-icy/70">
+                            {selected.id === "nfac-incubator"
+                              ? "Optional photo placeholder"
+                              : "An open chapter"}
+                          </p>
+                          <p className="mt-2 max-w-[34ch] text-[12px] font-light leading-[1.7] text-ice/60">
+                            {selected.id === "nfac-incubator"
+                              ? "A space reserved for an incubator experience or Demo Day photograph."
+                              : "A future milestone waiting to be named."}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
