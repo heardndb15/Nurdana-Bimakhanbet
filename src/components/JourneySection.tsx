@@ -653,7 +653,6 @@ export function JourneySection() {
             The constellation is still growing
           </p>
         </motion.div>
-        </div>
       </div>
 
       {/* Milestone detail panel (fixed overlay to avoid clipping) */}
