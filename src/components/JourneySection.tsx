@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { JOURNEY_CONTENT, MILESTONES } from "@/data/site";
+import { ConstellationOverlay } from "./ConstellationOverlay";
 import { LightBeams } from "./LightBeams";
 import { Reveal } from "./Reveal";
 
@@ -17,9 +18,10 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#071B42] via-[#040D1F] to-[#030812] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#071B42]/56 via-[#040D1F]/64 to-[#030812]/72 px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
     >
       <LightBeams variant="section" />
+      <ConstellationOverlay variant="journey" />
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">
         <Reveal>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -89,15 +91,21 @@ export function JourneySection() {
                       {milestone.year}
                     </span>
 
-                    {/* Sharp minimal marker */}
-                    <div className="relative z-10 mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center md:mt-0">
+                    {/* Luminous star node */}
+                    <div className="relative z-10 mt-1 flex h-5 w-5 shrink-0 items-center justify-center md:mt-0">
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full bg-icy/25 blur-[6px]"
+                        />
+                      )}
                       <span
-                        className={`block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
+                        className={`block rounded-full transition-all duration-300 ${
                           isActive
-                            ? "scale-125 bg-icy"
+                            ? "h-2.5 w-2.5 bg-ice shadow-[0_0_16px_rgba(164,217,247,0.95),0_0_4px_rgba(255,255,255,0.9)]"
                             : isReached
-                              ? "bg-steel"
-                              : "border border-white/35 bg-[#040A14] group-hover:border-icy/70"
+                              ? "h-2 w-2 bg-icy/80 shadow-[0_0_10px_rgba(164,217,247,0.55)]"
+                              : "h-2 w-2 border border-icy/45 bg-[#040A14] group-hover:border-icy"
                         }`}
                       />
                     </div>
@@ -133,7 +141,15 @@ export function JourneySection() {
         </Reveal>
 
         {/* Active milestone detail spread — selective translucent blue glass panel */}
-        <div className="mt-20 md:mt-24">
+        <div className="relative mt-20 md:mt-24">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-8 -top-12 bottom-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 68% 64% at 48% 40%, rgba(36, 114, 240, 0.28), transparent 72%)",
+            }}
+          />
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}

@@ -76,7 +76,11 @@ function InteractivePlate({
           onClick();
         }
       }}
-      className={`group/plate relative w-full overflow-hidden bg-navy ${aspectClass}`}
+      className={`group/plate relative w-full overflow-hidden border border-icy/15 bg-navy shadow-[0_30px_80px_-24px_rgba(0,6,24,0.85)] transition-[border-color,box-shadow] duration-500 ${
+        isHovered
+          ? "border-icy/40 shadow-[0_34px_92px_-20px_rgba(0,10,36,0.9),0_0_56px_-18px_rgba(68,156,255,0.34)]"
+          : ""
+      } ${aspectClass}`}
     >
       <Image
         src={project.image}
@@ -237,12 +241,12 @@ export function ProjectShowcase({
           onMouseLeave={() => setIsHovered(false)}
           className="relative"
         >
-          {/* Overlapping masthead title bridging above the lead plate */}
-          <div className="relative z-10 mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end md:-mb-7 lg:-mb-10">
-            <h3 className="font-sans text-[clamp(3.2rem,9.8vw,9.2rem)] font-light leading-[0.86] tracking-[-0.045em] text-ice transition-opacity duration-500">
+          {/* Masthead title cleanly spaced above lead plate */}
+          <div className="relative z-10 mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h3 className="font-sans text-[clamp(3rem,9.2vw,8.6rem)] font-light leading-[0.88] tracking-[-0.045em] text-ice transition-opacity duration-500">
               {project.title}
             </h3>
-            <div className="pb-2 text-left sm:pb-10 sm:text-right lg:pb-14">
+            <div className="pb-1 text-left sm:text-right">
               <span className="block font-editorial text-2xl italic text-icy">
                 No. {project.number}
               </span>
@@ -349,9 +353,9 @@ export function ProjectShowcase({
               sizes="(max-width: 1024px) 100vw, 58vw"
               {...sharedPlateEvents}
             />
-            <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-muted/80">
+            <div className="mt-3 flex items-start justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted/80">
               <span>{project.visualCaption}</span>
-              <span>FIG. 02</span>
+              <span className="shrink-0">FIG. 02</span>
             </div>
           </div>
         </article>
@@ -376,9 +380,9 @@ export function ProjectShowcase({
               sizes="(max-width: 1024px) 100vw, 66vw"
               {...sharedPlateEvents}
             />
-            <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-muted/80">
+            <div className="mt-3 flex items-start justify-between gap-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted/80">
               <span>{project.visualCaption}</span>
-              <span>FIG. 03</span>
+              <span className="shrink-0">FIG. 03</span>
             </div>
           </div>
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ABOUT_CONTENT } from "@/data/site";
+import { ConstellationOverlay } from "./ConstellationOverlay";
 import { LightBeams } from "./LightBeams";
 import { Reveal } from "./Reveal";
 
@@ -9,9 +10,10 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#061431] via-[#030916] to-[#030812] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#061431]/62 via-[#030916]/68 to-[#030812]/74 px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
     >
       <LightBeams variant="section" />
+      <ConstellationOverlay variant="about" />
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">
         {/* Quiet top label */}
         <Reveal>
@@ -47,17 +49,17 @@ export function AboutSection() {
                   className="absolute inset-0 bg-gradient-to-t from-[#040A14]/45 via-transparent to-transparent"
                 />
               </div>
-              <figcaption className="mt-3.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-                <span>{ABOUT_CONTENT.portrait.caption}</span>
+              <figcaption className="editorial-glass-subtle mt-0 flex items-center justify-between border-t-0 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+                <span className="text-icy/85">{ABOUT_CONTENT.portrait.caption}</span>
                 <span>{ABOUT_CONTENT.portrait.subcaption}</span>
               </figcaption>
             </figure>
           </Reveal>
 
           {/* Right: Typography + bio + borderless Swiss index */}
-          <div className="lg:col-span-7 lg:pl-8 xl:pl-14">
+          <div className="lg:col-span-7 lg:pl-6 xl:pl-12">
             <Reveal delay={0.12}>
-              <h2 className="font-sans text-[clamp(2.5rem,5.4vw,5.25rem)] font-light leading-[0.98] tracking-[-0.035em] text-ice lg:-ml-24 lg:relative lg:z-10">
+              <h2 className="font-sans text-[clamp(2.5rem,5.4vw,5.25rem)] font-light leading-[1.0] tracking-[-0.035em] text-ice">
                 More than just
                 <br />
                 a{" "}

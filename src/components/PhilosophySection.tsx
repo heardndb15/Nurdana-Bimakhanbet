@@ -8,7 +8,7 @@ export function PhilosophySection() {
   return (
     <section
       id="philosophy"
-      className="relative z-10 flex min-h-[86svh] flex-col justify-center overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#081D46] via-[#040B1B] to-[#030812] px-6 py-28 md:px-10 md:py-36 lg:px-14"
+      className="relative z-10 flex min-h-[86svh] flex-col justify-center overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#081D46]/54 via-[#040B1B]/66 to-[#030812]/74 px-6 py-28 md:px-10 md:py-36 lg:px-14"
     >
       <LightBeams variant="center" />
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">

@@ -45,7 +45,7 @@ export function ContactSection() {
   return (
     <footer
       id="contact"
-      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#091F4E] via-[#040D20] to-[#02060F] px-6 pb-12 pt-28 md:px-10 md:pt-36 lg:px-14 lg:pt-44"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#091F4E]/56 via-[#040D20]/66 to-[#02060F]/82 px-6 pb-12 pt-28 md:px-10 md:pt-36 lg:px-14 lg:pt-44"
     >
       <LightBeams variant="section" />
       <LightBeams variant="edges" className="opacity-55" />
@@ -102,8 +102,8 @@ export function ContactSection() {
                 return (
                   <Reveal key={link.id} delay={0.1 + idx * 0.04}>
                     <div
-                      className={`group flex items-center justify-between gap-4 py-4.5 transition-colors duration-300 ${
-                        isLast ? "" : "border-b border-white/[0.09] hover:border-white/25"
+                      className={`group flex items-center justify-between gap-4 py-5 transition-colors duration-300 ${
+                        isLast ? "" : "border-b border-white/[0.1] hover:border-icy/30"
                       }`}
                     >
                       <a

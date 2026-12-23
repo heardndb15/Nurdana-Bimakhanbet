@@ -31,10 +31,10 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#081C44] via-[#040C1C] to-[#030812] px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-[#0A2358]/64 via-[#051026]/82 to-[#030812]/88 px-6 py-24 md:px-10 md:py-32 lg:px-14 lg:py-44"
     >
-      <LightBeams variant="section" />
-      <LightBeams variant="edges" className="opacity-65" />
+      <LightBeams variant="aurora" />
+      <LightBeams variant="edges" className="opacity-70" />
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">
         {/* Varied section header — right-aligned micro-note with left display headline */}
         <div className="mb-20 grid grid-cols-1 gap-8 border-b border-white/[0.08] pb-12 lg:mb-28 lg:grid-cols-12 lg:items-end">

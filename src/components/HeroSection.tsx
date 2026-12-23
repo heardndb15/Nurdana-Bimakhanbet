@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { HERO_CONTENT } from "@/data/site";
+import { ConstellationOverlay } from "./ConstellationOverlay";
 import { LightBeams } from "./LightBeams";
 
 export function HeroSection() {
@@ -36,9 +37,10 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between bg-gradient-to-b from-[#091F4E] via-[#040C1D] to-[#030812] px-6 pb-10 pt-28 md:px-10 md:pt-36 lg:px-14"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between bg-gradient-to-b from-[#040B1D]/50 via-[#071C47]/56 to-[#0D3885]/72 px-6 pb-10 pt-28 md:px-10 md:pt-36 lg:px-14"
     >
       <LightBeams variant="hero" />
+      <ConstellationOverlay variant="hero" />
 
       {/* Main asymmetric editorial composition */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center py-6 md:py-10">
@@ -94,27 +96,27 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right column: quiet offset editorial photograph */}
+          {/* Right column: clean offset editorial photograph — no negative overlap with headline */}
           <motion.figure
             {...enter(0.36)}
             style={prefersReducedMotion ? undefined : { y: imageY }}
-            className="relative lg:col-span-5 lg:col-start-8 lg:-mt-12 xl:-mt-16"
+            className="relative lg:col-span-5 lg:col-start-8 lg:mt-2"
           >
-            <div className="relative aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-navy lg:ml-auto lg:aspect-[5/4] lg:max-w-none">
+            <div className="relative aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-navy shadow-[0_32px_90px_-20px_rgba(0,6,24,0.82)] lg:ml-auto lg:aspect-[5/4] lg:max-w-none">
               <Image
                 src="/images/beyond-desk.jpg"
                 alt="Grid sketchbook, calipers, and microcontroller on a dark studio desk"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover brightness-[0.9] contrast-[1.06] saturate-[0.82]"
+                className="object-cover brightness-[0.92] contrast-[1.06] saturate-[0.86]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#040A14]/55 via-transparent to-[#040A14]/15"
+                className="absolute inset-0 bg-gradient-to-t from-[#040A14]/50 via-transparent to-[#040A14]/15"
               />
             </div>
-            <figcaption className="editorial-glass mt-0 flex items-center justify-between border-t-0 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ice/80">
+            <figcaption className="editorial-glass mt-0 flex items-center justify-between border-t-0 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.2em] text-ice/90">
               <span>STUDIO DESK · KAZAKHSTAN</span>
               <span className="text-icy">FIG. 00</span>
             </figcaption>
