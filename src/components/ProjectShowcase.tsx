@@ -82,17 +82,36 @@ function InteractivePlate({
           : ""
       } ${aspectClass}`}
     >
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        sizes={sizes}
-        className={`object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] ${
-          isHovered
-            ? "scale-[1.035] brightness-[1.02] saturate-[0.95]"
-            : "scale-[1] brightness-[0.9] saturate-[0.8]"
-        }`}
-      />
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes={sizes}
+          className={`object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.19,1,0.22,1)] ${
+            isHovered
+              ? "scale-[1.035] brightness-[1.02] saturate-[0.95]"
+              : "scale-[1] brightness-[0.9] saturate-[0.8]"
+          }`}
+        />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0B2454] via-[#081634] to-[#030A16]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-70"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 45% at 35% 30%, rgba(49,141,255,0.28), transparent 70%), radial-gradient(ellipse 35% 35% at 70% 65%, rgba(145,223,255,0.16), transparent 70%)",
+            }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 [background-image:linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:72px_72px]" />
+          <div className="absolute inset-0 flex items-end p-6 sm:p-8">
+            <p className="max-w-[28ch] font-mono text-[9px] uppercase tracking-[0.22em] leading-[1.8] text-ice/55">
+              {project.visualCaption}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Restrained vignette for photographic richness */}
       <div

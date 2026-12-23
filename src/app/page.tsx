@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { NfacSection } from "@/components/NfacSection";
 import { JourneySection } from "@/components/JourneySection";
 import { BeyondSection } from "@/components/BeyondSection";
 import { PhilosophySection } from "@/components/PhilosophySection";
@@ -22,6 +23,7 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
+        <NfacSection />
         <JourneySection />
         <BeyondSection />
         <PhilosophySection />

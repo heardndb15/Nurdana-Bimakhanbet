@@ -18,7 +18,14 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.href.replace("#", ""));
+    if (window.location.pathname === "/about") {
+      setActiveId("about");
+      return;
+    }
+    const sectionIds = NAV_ITEMS
+      .map((item) => item.href)
+      .filter((href) => href.startsWith("/#"))
+      .map((href) => href.replace("/#", ""));
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -135,7 +142,7 @@ export function Navbar() {
           >
             <nav className="flex flex-col border-t border-white/10">
               {NAV_ITEMS.map((item, index) => {
-                const id = item.href.replace("#", "");
+                const id = item.href.startsWith("/#") ? item.href.replace("/#", "") : item.href.replace("/", "");
                 const isActive = activeId === id;
                 return (
                   <motion.a

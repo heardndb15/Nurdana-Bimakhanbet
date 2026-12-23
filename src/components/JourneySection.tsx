@@ -792,6 +792,16 @@ export function JourneySection() {
                       </div>
                     )}
 
+                    {selected.linkHref && selected.linkLabel ? (
+                      <a
+                        href={selected.linkHref}
+                        onClick={() => setSelectedId(null)}
+                        className="mt-6 inline-flex font-mono text-[10px] uppercase tracking-[0.2em] text-icy/90 underline decoration-white/20 underline-offset-4 transition-colors hover:text-icy"
+                      >
+                        {selected.linkLabel}
+                      </a>
+                    ) : null}
+
                     {selected.isFuture && (
                       <p className="mt-8 font-editorial text-lg italic text-icy/80">
                         The story continues beyond the map.

@@ -114,17 +114,26 @@ export function ProjectsSection() {
               </button>
 
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
-                <Image
-                  src={selected.image}
-                  alt={selected.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 900px"
-                  className="object-cover brightness-[0.9] saturate-[0.86]"
-                />
+                {selected.image ? (
+                  <Image
+                    src={selected.image}
+                    alt={selected.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 900px"
+                    className="object-cover brightness-[0.9] saturate-[0.86]"
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#0B2454] via-[#081634] to-[#030A16]">
+                    <div aria-hidden="true" className="absolute inset-0" style={{background:"radial-gradient(ellipse 55% 45% at 35% 30%, rgba(49,141,255,0.28), transparent 70%), radial-gradient(ellipse 35% 35% at 70% 65%, rgba(145,223,255,0.16), transparent 70%)"}} />
+                  </div>
+                )}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#060E1B] via-transparent to-transparent"
                 />
+                <div className="absolute bottom-0 left-0 p-6 sm:p-8">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-ice/70">{selected.visualCaption}</p>
+                </div>
               </div>
 
               <div className="p-7 sm:p-10 lg:p-12">

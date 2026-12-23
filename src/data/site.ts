@@ -26,7 +26,7 @@ export interface ProjectItem {
   title: string;
   categories: string[];
   description: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   /** External URL or internal destination. Update freely when project sites are live. */
   href: string;
@@ -50,6 +50,8 @@ export interface MilestoneItem {
   images?: string[];
   imageAlt?: string;
   relatedProjects?: string[];
+  linkLabel?: string;
+  linkHref?: string;
 }
 
 export interface BeyondItem {
@@ -84,11 +86,11 @@ export const SITE_META = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "HOME", href: "#home" },
-  { label: "ABOUT", href: "#about" },
-  { label: "PROJECTS", href: "#projects" },
-  { label: "JOURNEY", href: "#journey" },
-  { label: "CONTACT", href: "#contact" },
+  { label: "HOME", href: "/#home" },
+  { label: "ABOUT", href: "/about" },
+  { label: "PROJECTS", href: "/#projects" },
+  { label: "JOURNEY", href: "/#journey" },
+  { label: "CONTACT", href: "/#contact" },
 ];
 
 export const HERO_CONTENT = {
@@ -98,11 +100,11 @@ export const HERO_CONTENT = {
     "I create, lead and explore projects at the intersection of technology, accessibility and innovation.",
   primaryCta: {
     label: "EXPLORE MY WORK",
-    href: "#projects",
+    href: "/#projects",
   },
   secondaryCta: {
     label: "GET TO KNOW ME",
-    href: "#about",
+    href: "/about",
   },
 };
 
@@ -115,10 +117,9 @@ export const ABOUT_CONTENT = {
     "I believe meaningful ideas should go beyond technology. They should create opportunities and make a difference.",
   ],
   portrait: {
-    /** Replace public/images/about-portrait.jpg with your personal portrait photo anytime */
-    src: "/images/about-portrait.jpg",
-    alt: "Editorial architectural light monolith portrait placeholder for Nurdana Bimakhanbet",
-    caption: "PORTRAIT STUDY",
+    src: "/images/journey/journey-photo-2.jpg",
+    alt: "Portrait photograph of Nurdana Bimakhanbet",
+    caption: "NURDANA BIMAKHANBET",
     subcaption: "Kazakhstan",
   },
   themes: [
@@ -144,7 +145,7 @@ export const PROJECTS_CONTENT = {
   eyebrow: "SELECTED PROJECTS",
   headline: "Things I've built. Communities I've created.",
   subnote:
-    "Four initiatives across accessibility, robotics, education, and community.",
+    "Initiatives across accessibility, robotics, education, and entrepreneurship.",
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -155,9 +156,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["AI", "ACCESSIBILITY", "FOUNDER"],
     description:
       "An AI-powered accessibility project designed to make communication more accessible for deaf and hard-of-hearing people.",
-    image: "/images/project-hearless.jpg",
     imageAlt:
-      "Minimalist dark glass device displaying an icy-cyan soundwave transforming into live caption bars in electric blue light",
+      "Hearless project visual identity",
     href: "#project-hearless",
     ctaLabel: "VIEW PROJECT",
     role: "Founder & Concept Lead",
@@ -168,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
       "Designing mobile-first live captioning flows and clear interface patterns.",
       "Exploring AI speech tools to make everyday conversations more inclusive.",
     ],
-    visualCaption: "AI Accessibility Interface · Live Captioning Concept",
+    visualCaption: "AI Accessibility · Live Captioning Concept",
     layout: "wide-left",
     lighting: {
       primaryGlow: "rgba(49, 141, 255, 0.34)",
@@ -188,9 +188,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["ROBOTICS", "ENGINEERING", "PROGRAMMING"],
     description:
       "My journey through competitive robotics, engineering, programming and collaborative problem-solving.",
-    image: "/images/project-ftc.jpg",
     imageAlt:
-      "Macro photograph of anodized aluminum robotics channels, bevel gears, and carbon fiber plates under metallic blue lighting",
+      "FTC Robotics journey",
     href: "#project-ftc-robotics",
     ctaLabel: "VIEW PROJECT",
     role: "Robotics Developer & Team Contributor",
@@ -201,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
       "Programming autonomous and driver-controlled robot systems.",
       "Iterating through testing cycles, debugging, and team coordination.",
     ],
-    visualCaption: "Drivetrain & Control Systems · FIRST Tech Challenge",
+    visualCaption: "Engineering · Programming · FIRST Tech Challenge",
     layout: "wide-right",
     lighting: {
       primaryGlow: "rgba(82, 134, 196, 0.32)",
@@ -221,9 +220,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["INCLUSION", "COMMUNITY", "LEADERSHIP"],
     description:
       "An international initiative working to make FIRST Tech Challenge more inclusive and accessible.",
-    image: "/images/project-inclusion.jpg",
     imageAlt:
-      "Luminous cyan orbital arcs connecting illuminated observatory beacons across a deep navy horizon symbolizing global inclusion",
+      "FIRST INCLUSION initiative",
     href: "#project-first-inclusion",
     ctaLabel: "VIEW PROJECT",
     role: "Initiative Builder & Community Organizer",
@@ -254,9 +252,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["EDUCATION", "OUTREACH", "COMMUNITY"],
     description:
       "A platform connecting FTC teams through shared experiences, outreach, education and inspiration.",
-    image: "/images/project-inspires.jpg",
     imageAlt:
-      "Wide midnight horizon illuminated by interconnected electric blue constellation arcs representing connected robotics teams",
+      "FIRST INSPIRES community platform",
     href: "#project-first-inspires",
     ctaLabel: "VIEW PROJECT",
     role: "Community Builder & Outreach Creator",
@@ -282,6 +279,41 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const NFAC_CONTENT = {
+  eyebrow: "ENTREPRENEURSHIP / INCUBATOR EXPERIENCE",
+  title: "NFAC INCUBATOR ALUMNI",
+  intro:
+    "An important part of my journey into entrepreneurship, innovation and startup development.",
+  description:
+    "Being part of the NFAC Incubator alumni community gave me an opportunity to explore the startup ecosystem, develop ideas, learn from mentors and understand what it takes to turn an idea into a real product.",
+  image: "/images/journey/journey-nfac.jpg",
+  imageAlt: "Nurdana at the NFAC Incubator",
+  blocks: [
+    {
+      number: "01",
+      title: "INCUBATOR EXPERIENCE",
+      description: "My experience as part of the NFAC Incubator.",
+    },
+    {
+      number: "02",
+      title: "MENTORSHIP & LEARNING",
+      description:
+        "Learning from mentors, receiving feedback and developing my entrepreneurial mindset.",
+    },
+    {
+      number: "03",
+      title: "STARTUP DEVELOPMENT",
+      description:
+        "Working on ideas, exploring product development and growing Hearless.",
+    },
+    {
+      number: "04",
+      title: "NFAC ALUMNI COMMUNITY",
+      description: "Being part of the incubator's alumni community.",
+    },
+  ],
+};
+
 export const JOURNEY_CONTENT = {
   eyebrow: "MY JOURNEY",
   headline: "Every star has a story.",
@@ -297,9 +329,6 @@ export const MILESTONES: MilestoneItem[] = [
     detail:
       "The first concept behind Hearless took shape — a personal starting point rooted in the belief that technology can make communication more open and human.",
     focusArea: "ORIGIN · ACCESSIBILITY",
-    image: "/images/project-hearless.jpg",
-    images: ["/images/project-hearless.jpg"],
-    imageAlt: "Hearless concept visual representing the beginning of the idea",
     relatedProjects: ["Hearless"],
   },
   {
@@ -311,8 +340,8 @@ export const MILESTONES: MilestoneItem[] = [
       "A chapter of exploration — developing programming, technology and entrepreneurial skills, and learning to turn curiosity into real, working ideas.",
     focusArea: "GROWTH · CRAFT",
     image: "/images/journey/journey-photo-5.jpg",
-    images: ["/images/journey/journey-photo-5.jpg", "/images/beyond-desk.jpg"],
-    imageAlt: "A personal moment from Nurdana's journey of exploration and growth",
+    images: ["/images/journey/journey-photo-5.jpg"],
+    imageAlt: "A personal photograph from Nurdana's journey",
     relatedProjects: ["FTC Robotics"],
   },
   {
@@ -324,13 +353,9 @@ export const MILESTONES: MilestoneItem[] = [
     detail:
       "Ideas became shared spaces — growing FIRST INCLUSION and FIRST INSPIRES while continuing to develop Hearless, with community at the center of the work.",
     focusArea: "COMMUNITY · IMPACT",
-    image: "/images/journey/journey-photo-2.jpg",
-    images: [
-      "/images/journey/journey-photo-2.jpg",
-      "/images/journey/journey-photo-3.jpg",
-      "/images/project-inspires.jpg",
-    ],
-    imageAlt: "A personal photograph from Nurdana's community and project journey",
+    image: "/images/journey/journey-photo-3.jpg",
+    images: ["/images/journey/journey-photo-3.jpg"],
+    imageAlt: "A personal photograph from Nurdana's journey",
     relatedProjects: ["Hearless", "FIRST INCLUSION", "FIRST INSPIRES"],
   },
   {
@@ -346,6 +371,8 @@ export const MILESTONES: MilestoneItem[] = [
     images: ["/images/journey/journey-nfac.jpg"],
     imageAlt: "Nurdana at the NFAC Incubator",
     relatedProjects: ["Hearless"],
+    linkLabel: "View NFAC section",
+    linkHref: "/#nfac",
   },
   {
     id: "next",
@@ -360,44 +387,43 @@ export const MILESTONES: MilestoneItem[] = [
 ];
 
 export const BEYOND_CONTENT = {
-  eyebrow: "BEYOND THE SCREEN",
+  eyebrow: "CREATIVE SNAPSHOT",
   headline: "There's more to every story.",
   description:
-    "Quiet moments behind the builds — notes, late-night prototypes, robotics tables, and the everyday curiosity that keeps every project human.",
-  /** Replace any image path or fill placeholderNote frames with personal photos in public/images/ */
+    "A personal editorial glimpse beyond projects — moments, process, and the atmosphere behind what I build.",
   items: [
     {
       id: "behind-scenes",
       label: "BEHIND THE SCENES",
-      caption: "Grid sketches, calipers, and early hardware explorations.",
-      image: "/images/beyond-desk.jpg",
+      caption: "Process, notes, and the quiet work behind ideas.",
+      image: "/images/journey/journey-photo-4.jpg",
       slot: "feature-tall",
     },
     {
       id: "robotics-experiences",
       label: "ROBOTICS EXPERIENCES",
-      caption: "Carbon fiber linkages, machined brackets, and careful iteration.",
-      image: "/images/beyond-workshop.jpg",
+      caption: "Engineering, teamwork, and learning through building.",
+      image: "/images/journey/journey-photo-5.jpg",
       slot: "wide-top",
     },
     {
       id: "personal-photos",
       label: "PERSONAL PHOTOGRAPHS",
-      caption: "A personal moment from the journey, kept natural and unforced.",
-      image: "/images/journey/journey-photo-3.jpg",
+      caption: "A personal moment, kept natural.",
+      image: "/images/journey/journey-photo-1.jpg",
       slot: "square-mid",
     },
     {
       id: "travel-inspiration",
       label: "TRAVEL & INSPIRATION",
-      caption: "Places and moments that leave room for new ideas.",
-      image: "/images/journey/journey-photo-5.jpg",
+      caption: "Places and atmospheres that leave room for new ideas.",
+      image: "/images/journey/journey-photo-3.jpg",
       slot: "wide-bottom",
     },
     {
       id: "creative-interests",
       label: "CREATIVE INTERESTS",
-      caption: "A quiet personal frame from my own visual archive.",
+      caption: "Visual storytelling and creative direction.",
       image: "/images/journey/journey-photo-2.jpg",
       slot: "accent-vertical",
     },
@@ -434,10 +460,6 @@ export const CONTACT_CONTENT = {
     "I'm always open to connecting with innovators, creators, teams and people who believe in the power of ideas.",
 };
 
-/**
- * Configure your real links below.
- * Update `href`, `handle`, and remove `isPlaceholder` once finalized.
- */
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: "email",
